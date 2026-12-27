@@ -37,10 +37,13 @@ test("owner uploads a PDF, shares a protected link, and sees page analytics", as
   const viewerContext = await browser.newContext();
   const viewerPage = await viewerContext.newPage();
   const gateResponse = await viewerPage.goto(viewerPath);
-  expect(gateResponse?.headers()["cache-control"]).toBe("private, no-store");
-  expect(gateResponse?.headers()["referrer-policy"]).toBe("no-referrer");
-  expect(gateResponse?.headers()["x-robots-tag"]).toBe("noindex");
-  expect(gateResponse?.headers()["x-content-type-options"]).toBe("nosniff");
+  const gateHeaders = gateResponse?.headers() ?? {};
+  // Next.js dev rewrites Cache-Control to "no-store, must-revalidate"; both modes must block caching.
+  expect(gateHeaders["cache-control"] ?? "").toContain("no-store");
+  expect(gateHeaders["cache-control"] ?? "").not.toContain("public");
+  expect(gateHeaders["referrer-policy"]).toBe("no-referrer");
+  expect(gateHeaders["x-robots-tag"]).toBe("noindex");
+  expect(gateHeaders["x-content-type-options"]).toBe("nosniff");
   await expect(viewerPage.getByRole("heading", { name: "Protected document" })).toBeVisible();
   await expect(viewerPage.locator("body")).not.toContainText(title);
 
