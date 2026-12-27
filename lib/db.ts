@@ -1,4 +1,10 @@
+import net from "node:net";
 import { Pool, type QueryResultRow } from "pg";
+
+// Neon in another region can take longer than Node's 250ms default per address.
+if (typeof net.setDefaultAutoSelectFamilyAttemptTimeout === "function") {
+  net.setDefaultAutoSelectFamilyAttemptTimeout(3000);
+}
 
 declare global {
   // eslint-disable-next-line no-var

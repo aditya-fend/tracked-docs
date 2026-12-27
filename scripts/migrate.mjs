@@ -1,6 +1,12 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import net from "node:net";
 import pg from "pg";
+
+// Neon in another region can take longer than Node's 250ms default per address.
+if (typeof net.setDefaultAutoSelectFamilyAttemptTimeout === "function") {
+  net.setDefaultAutoSelectFamilyAttemptTimeout(3000);
+}
 
 if (existsSync(".env.local") && typeof process.loadEnvFile === "function") {
   process.loadEnvFile(".env.local");
