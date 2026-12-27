@@ -2,7 +2,7 @@
 
 **Software Engineering Intern candidate · Full-Stack Developer**
 
-Grobogan, Central Java, Indonesia (GMT+7) · Open to full-time remote
+Grobogan, Central Java, Indonesia (GMT+7) · Open to full-time remote internship
 [adityafend@gmail.com](mailto:adityafend@gmail.com) · [+62 8953-5625-1133](tel:+62895356251133) · [aditya-fend.vercel.app](https://aditya-fend.vercel.app) · [github.com/aditya-fend](https://github.com/aditya-fend) · [linkedin.com/in/aditya-fend](https://www.linkedin.com/in/aditya-fend)
 
 ---
@@ -26,7 +26,7 @@ Computer Science student and self-taught full-stack developer who builds and shi
 
 `Next.js 14 (Pages Router) · React 18 · TypeScript (strict) · Tailwind CSS · PostgreSQL 16 · pdfjs-dist · Vitest · Playwright · Vercel`
 
-[Live app](https://tracked-docs.vercel.app) · [Source code](https://github.com/aditya-fend/tracked-docs) · [AI verification log](https://github.com/aditya-fend/tracked-docs/blob/main/docs/ai-verification.md)
+[Live app](https://tracked-docs.vercel.app) · [Source code](https://github.com/aditya-fend/tracked-docs) · [Build note](https://github.com/aditya-fend/tracked-docs/blob/main/docs/application/what-id-build.md) · [AI verification log](https://github.com/aditya-fend/tracked-docs/blob/main/docs/ai-verification.md)
 
 A proof project built for this application: upload a PDF, create a tracked link with optional expiry and passcode, share it through a gated viewer, and see page-level engagement.
 
