@@ -100,7 +100,9 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-State verified in this workspace (2026-12-27): `pnpm test` passed 36 tests across 7 files, `pnpm test:e2e` passed the full owner → upload → protected link → viewer → page analytics flow. The Playwright config supports `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` for environments where Chromium is provided outside Playwright's cache (for example NixOS).
+State verified in this workspace (2026-12-27): `pnpm test` passed 37 tests across 7 files, `pnpm test:e2e` passed the full owner → upload → protected link → viewer → page analytics flow (1 test passed). The Playwright config supports `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` for environments where Chromium is provided outside Playwright's cache (for example NixOS).
+
+GitHub Actions CI (`.github/workflows/ci.yml`) runs install, migrate, lint, typecheck, tests, and build against a `postgres:16` service. The Playwright smoke test is currently a local check and is not part of the CI workflow.
 
 ## Limitations / Out of Scope
 
