@@ -15,7 +15,7 @@ Talking points you can adapt from Tracked-Docs:
 - Hardest part was not rendering the PDF; it was keeping access control consistent everywhere: tokens hashed at rest, separate `link_access` session after unlock, revoke/rotate deleting access rows, and every query scoped by owner.
 - What broke: an AI-written security check failed open. Malformed `passcode` or `expiresAt` types were coerced to `null`, so `{ "passcode": 1234 }` created an unprotected link. A test written first returned `201`; I fixed the input normalization and kept the regression test.
 - I also had to verify the PDF lifecycle: the typechecker caught a non-existent `PDFDocumentProxy.destroy()` before it shipped; Playwright caught a broken dev-server config.
-- Result: 37 integration tests on real Postgres and a passing Playwright smoke flow; I can walk through any line.
+- Result: 37 integration tests on real Postgres, a passing local Playwright smoke flow, and a live production smoke against Vercel; deploying also exposed a UTC/browser timezone hydration mismatch that I fixed and guarded with page-error assertions.
 
 Alternative story: use GriyaOps if you want to cover backend depth (7-table schema, anti-double-booking constraint, RBAC dependencies, 104 pytest tests). Pick the one you can explain most deeply and keep it under 90 seconds.
 

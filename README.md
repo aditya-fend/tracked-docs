@@ -4,8 +4,8 @@ A focused proof project for the SendNow Software Engineering Intern application:
 
 - Stack: **Next.js 14 (Pages Router)**, React 18, TypeScript (strict), Tailwind CSS, PostgreSQL (`pg` + SQL migrations), `pdfjs-dist`, Vercel
 - Tests: Vitest integration tests against a real PostgreSQL database, Playwright smoke test against a running Next.js server
-- Live URL: _add after deployment_
-- Repository: _add after pushing to GitHub_
+- Live URL: https://tracked-docs.vercel.app
+- Repository: https://github.com/aditya-fend/tracked-docs
 
 ## Features
 
@@ -100,9 +100,11 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-State verified in this workspace (2026-12-27): `pnpm test` passed 37 tests across 7 files, `pnpm test:e2e` passed the full owner → upload → protected link → viewer → page analytics flow (1 test passed). The Playwright config supports `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` for environments where Chromium is provided outside Playwright's cache (for example NixOS).
+State verified in this workspace (2026-12-28): `pnpm test` passed 37 tests across 7 files, `pnpm test:e2e` passed the full owner → upload → protected link → viewer → page analytics flow (1 test passed). The Playwright config supports `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` for environments where Chromium is provided outside Playwright's cache (for example NixOS).
 
-GitHub Actions CI (`.github/workflows/ci.yml`) runs install, migrate, lint, typecheck, tests, and build against a `postgres:16` service. The Playwright smoke test is currently a local check and is not part of the CI workflow.
+GitHub Actions CI (`.github/workflows/ci.yml`) runs install, migrate, lint, typecheck, tests, and build against a `postgres:16` service. The latest pushes are green in CI (`d0aecda` and earlier). The Playwright smoke test is currently a local/production check and is not part of the CI workflow.
+
+Production browser smoke (2026-12-28) against https://tracked-docs.vercel.app passed the same flow with zero page errors: signup → PDF upload → passcode-protected link → wrong/correct passcode → two-page PDF → page events → analytics (1 view, 1 unique visitor, 2 pages seen) → delete test document. Viewer gate headers were `Cache-Control: private, no-store`, `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex`, `X-Content-Type-Options: nosniff`.
 
 ## Limitations / Out of Scope
 
@@ -112,8 +114,8 @@ GitHub Actions CI (`.github/workflows/ci.yml`) runs install, migrate, lint, type
 - No MCP server in core (planned as a post-application stretch)
 - No login/passcode rate limiting yet; should be added before exposing real sensitive documents
 
-## Deploying
+## Deployment
 
-1. Create a hosted PostgreSQL database (Neon/Supabase) and run `DATABASE_URL=... pnpm db:migrate`.
-2. Import the repo into Vercel, set `DATABASE_URL`, and deploy.
-3. Replace the live URL and repo placeholders in `README.md` and `docs/application/*`.
+- The app is deployed on Vercel at https://tracked-docs.vercel.app, connected to the GitHub repository `aditya-fend/tracked-docs`.
+- Production and Preview use a Neon Postgres database; `DATABASE_URL` is stored as a Vercel secret. Apply future migrations with `pnpm db:migrate` against Neon before deploying code that depends on them.
+- Pushes to `main` trigger a GitHub Actions verification run and a Vercel production deployment.

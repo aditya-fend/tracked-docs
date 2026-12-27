@@ -6,7 +6,7 @@ SendNow sits at the intersection I care about most: secure document sharing, acc
 
 ## Tracked-Docs: a working tracked-PDF proof
 
-**Live:** `<add Vercel URL>` · **Code:** `<add GitHub repo URL>` · **AI verification log:** `docs/ai-verification.md`
+**Live:** https://tracked-docs.vercel.app · **Code:** https://github.com/aditya-fend/tracked-docs · **AI verification log:** https://github.com/aditya-fend/tracked-docs/blob/main/docs/ai-verification.md
 
 Owners sign up with email/password, upload a PDF (≤3 MiB, stored in Postgres), and create tracked links with optional expiry and optional passcode. Link tokens are shown once; only SHA-256 hashes are stored. Passcodes are hashed with salted scrypt. Viewers open `/v/[token]`, pass a server-side passcode gate, and read the PDF rendered page by page by `pdfjs-dist`. The viewer sends cumulative page-visibility events with `sendBeacon`; the owner sees total views, unique visitors, pages seen, average time per page, and recent views.
 
@@ -14,8 +14,8 @@ What I deliberately included:
 
 - Real Postgres schema and manual SQL migrations with foreign keys and database-level constraints.
 - Suite of security tests: owner isolation (`404` for other owners' documents, links, analytics), uniform `404` for invalid/expired/revoked tokens, `403` for protected file/events without passcode access, and no-store/no-referrer/noindex/nosniff headers on PDF responses.
-- 37 Vitest integration tests against real Postgres, a Playwright smoke test for the full owner → upload → passcode link → viewer → page events → analytics flow, and GitHub Actions CI running lint, typecheck, tests, and build.
-- A written AI verification log with four real issues caught during the build, including two security-relevant input bugs and a broken PDF.js API call.
+- 37 Vitest integration tests against real Postgres, a Playwright smoke test for the full owner → upload → passcode link → viewer → page events → analytics flow (run locally and against the deployed Vercel app), and GitHub Actions CI running lint, typecheck, tests, and build.
+- A written AI verification log with six real issues caught during the build and deployment, including two security-relevant input bugs, a broken PDF.js API call, and a UTC/browser timezone hydration mismatch caught by the live production smoke.
 
 What it does **not** have: Sanity, an email gate, watermarks, multiple file types, rate limiting, or an MCP server. Those are out of scope for a proof, and I would rather explain the boundary than hide it.
 
@@ -37,6 +37,6 @@ Two judgments follow from that. First, SendNow's defensibility is in trust and c
 
 ## How I work with AI agents
 
-I use agents to draft and explore, but I treat their output as untrusted until checks pass. In Tracked-Docs, a security review of the link-creation route found that malformed passcode and expiry types were silently coerced to `null`, so `{ "passcode": 1234 }` created an unprotected link and an invalid expiry created a never-expiring link. I wrote a failing test first (it returned `201`), fixed the coercion, and kept the regression test in `tests/security.test.ts`. The typechecker caught a non-existent PDF.js method, and the Playwright run caught a broken dev-server command. Those stories are documented with commit hashes and tests in `docs/ai-verification.md`.
+I use agents to draft and explore, but I treat their output as untrusted until checks pass. In Tracked-Docs, a security review of the link-creation route found that malformed passcode and expiry types were silently coerced to `null`, so `{ "passcode": 1234 }` created an unprotected link and an invalid expiry created a never-expiring link. I wrote a failing test first (it returned `201`), fixed the coercion, and kept the regression test in `tests/security.test.ts`. The typechecker caught a non-existent PDF.js method, the Playwright run caught a broken dev-server command, and a live browser smoke after deploying to Vercel caught a hydration mismatch because the server rendered UTC while the browser rendered local time. Those stories are documented with commit hashes and tests in `docs/ai-verification.md`.
 
 If I join SendNow, I would follow the same loop on real tickets: inspect the current behavior, write the smallest failing check, change one thing, verify locally, and report what I actually ran, including what did not go to plan.

@@ -26,7 +26,7 @@ Computer Science student and self-taught full-stack developer who builds and shi
 
 `Next.js 14 (Pages Router) · React 18 · TypeScript (strict) · Tailwind CSS · PostgreSQL 16 · pdfjs-dist · Vitest · Playwright · Vercel`
 
-[Live app](<LIVE_URL>) · [Source code](<REPO_URL>) · [AI verification log](<REPO_URL>/blob/main/docs/ai-verification.md)
+[Live app](https://tracked-docs.vercel.app) · [Source code](https://github.com/aditya-fend/tracked-docs) · [AI verification log](https://github.com/aditya-fend/tracked-docs/blob/main/docs/ai-verification.md)
 
 A proof project built for this application: upload a PDF, create a tracked link with optional expiry and passcode, share it through a gated viewer, and see page-level engagement.
 
@@ -35,7 +35,7 @@ A proof project built for this application: upload a PDF, create a tracked link 
 - Stored PDFs in Postgres and served them only through `/api/viewer/[token]/file` after link-status and passcode-session checks; added `private, no-store`, `no-referrer`, `noindex`, and `nosniff` headers plus filename sanitization.
 - Rendered PDFs page by page in `pdfjs-dist` and tracked page visibility with `IntersectionObserver` + `sendBeacon`; server upserts keep the greatest duration per `(view_id, page_number)`, and SQL aggregates power the analytics dashboard.
 - Verified with **37 Vitest integration tests against real Postgres** across 7 files, including a security matrix for cross-owner access, token expiry/revocation, passcode gates, non-object JSON, and malformed input; added a **Playwright smoke test** covering the full owner → upload → protected link → viewer → page events → analytics flow.
-- Documented four real AI-output defects and their regression checks in `docs/ai-verification.md`, including a link-creation bug where malformed passcode/expiry types silently created a weaker link.
+- Deployed on Vercel with Neon Postgres and verified the full browser flow against production; documented six real defects and regression checks in `docs/ai-verification.md`, including a link-creation bug where malformed passcode/expiry types silently created a weaker link and a production hydration mismatch caught by the live smoke test.
 
 ### GriyaOps — Hotel Operations System
 
