@@ -5,6 +5,9 @@ test("owner uploads a PDF, shares a protected link, and sees page analytics", as
   page,
   browser,
 }) => {
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
   const unique = Date.now();
   const email = `e2e+${unique}@example.com`;
   const title = `E2E Deck ${unique}`;
@@ -36,6 +39,8 @@ test("owner uploads a PDF, shares a protected link, and sees page analytics", as
 
   const viewerContext = await browser.newContext();
   const viewerPage = await viewerContext.newPage();
+  const viewerErrors: string[] = [];
+  viewerPage.on("pageerror", (error) => viewerErrors.push(error.message));
   const gateResponse = await viewerPage.goto(viewerPath);
   const gateHeaders = gateResponse?.headers() ?? {};
   // Next.js dev rewrites Cache-Control to "no-store, must-revalidate"; both modes must block caching.
@@ -74,4 +79,7 @@ test("owner uploads a PDF, shares a protected link, and sees page analytics", as
   const pageEngagement = page.locator('section[aria-labelledby="pages-heading"]');
   await expect(pageEngagement.getByText("Page 1", { exact: true })).toBeVisible();
   await expect(pageEngagement.getByText("Page 2", { exact: true })).toBeVisible();
+
+  expect(pageErrors).toEqual([]);
+  expect(viewerErrors).toEqual([]);
 });

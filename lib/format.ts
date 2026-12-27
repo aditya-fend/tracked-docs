@@ -2,10 +2,13 @@ export function formatDateTime(value: string | null | undefined): string {
   if (!value) return "—";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "—";
-  return new Intl.DateTimeFormat("en", {
+  const formatted = new Intl.DateTimeFormat("en", {
     dateStyle: "medium",
     timeStyle: "short",
+    // Server and browser must render the same text during hydration.
+    timeZone: "UTC",
   }).format(date);
+  return `${formatted} UTC`;
 }
 
 export function formatBytes(bytes: number): string {
