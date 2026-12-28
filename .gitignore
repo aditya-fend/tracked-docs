@@ -40,3 +40,4 @@ next-env.d.ts
 
 # public worker copied from node_modules
 /public/pdf.worker.min.mjs
+docs/application/
